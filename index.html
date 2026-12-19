@@ -3,41 +3,223 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>JoeSparkx Software</title>
+    <meta name="description" content="JoeSparkx Software: independent Linux and Windows desktop applications, open-source audio enhancement and gaming utilities by Adam.">
+    <meta name="theme-color" content="#11141d">
+    <title>JoeSparkx Software — Independent development</title>
     <style>
-        body {
-            background: #10131d;
-            color: #eef0f5;
-            font-family: system-ui, sans-serif;
-            text-align: center;
-            padding: 70px 24px;
+        :root {
+            color-scheme: dark;
+            --bg: #11141d;
+            --panel: #191f2a;
+            --line: #303847;
+            --text: #f0f2f7;
+            --muted: #b0bbce;
+            --pink: #ed65b0;
+            --cyan: #56e6ff;
         }
-        p { color: #aeb8ca; }
-        a { text-decoration: none; }
-        .project {
-            display: block;
-            max-width: 420px;
-            margin: 40px auto;
-            padding: 32px;
-            background: #181d29;
-            border: 1px solid #303746;
-            border-radius: 14px;
-            color: #eef0f5;
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+        a { color: var(--cyan); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 5px; border-radius: 4px; }
+        a, .card { transition: border-color .2s, background .2s, color .2s; }
+        .wrap { max-width: 1160px; padding-inline: 28px; margin-inline: auto; }
+        header { border-bottom: 1px solid var(--line); }
+        .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding-block: 12px; }
+        .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--text); font-weight: 720; font-size: 17px; letter-spacing: -.025em; }
+        .brand-mark { display: inline-grid; place-items: center; width: 40px; height: 40px; border: 1px solid #4d405a; border-radius: 10px; font-size: 13px; letter-spacing: -.04em; background: #252131; color: var(--pink); }
+        nav { display: flex; flex-wrap: wrap; gap: 20px; }
+        nav a { color: var(--muted); font-size: 14px; font-weight: 550; }
+        nav a:hover { color: var(--text); }
+        .hero { padding-block: 79px 66px; background: radial-gradient(ellipse at 80% 0%, #25304770, transparent 62%), radial-gradient(ellipse at 0% 0%, #40223944, transparent 65%); }
+        h1, h2, h3, p { margin: 0; }
+        h1 { font-size: clamp(37px, 5.8vw, 66px); line-height: 1.09; letter-spacing: -.055em; max-width: 850px; }
+        .accent { color: var(--pink); }
+        .hero p { max-width: 720px; font-size: 19px; color: var(--muted); margin-top: 20px; }
+        .actions { margin-top: 25px; display: flex; flex-wrap: wrap; gap: 12px; }
+        .button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 9px 17px; border-radius: 8px; border: 1px solid var(--line); font-size: 14px; font-weight: 650; color: var(--text); }
+        .button:hover { background: #283041; border-color: var(--cyan); text-decoration: none; }
+        .primary { background: var(--pink); color: #211322; border-color: var(--pink); }
+        .primary:hover { background: #f68ac3; border-color: #f68ac3; }
+        section { scroll-margin-top: 25px; }
+        .section { padding-block: 38px; }
+        .section-heading { margin-bottom: 20px; font-size: 29px; letter-spacing: -.035em; line-height: 1.25; }
+        .feature { border: 1px solid var(--line); border-radius: 17px; background: var(--panel); padding: 27px; display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.35fr); gap: 30px; align-items: center; }
+        .project-name { display: flex; align-items: center; gap: 12px; }
+        .project-name img { width: 46px; height: 46px; flex: none; }
+        .project-name h3 { font-size: 30px; line-height: 1.18; letter-spacing: -.035em; }
+        .platform { color: var(--pink); font-size: 13px; font-weight: 700; margin-block: 12px 10px; }
+        p { color: var(--muted); }
+        .feature .actions { margin-top: 20px; }
+        .feature-image { display: block; border-radius: 8px; border: 1px solid #41495a; overflow: hidden; background: #10141e; box-shadow: 0 14px 26px #06080f50; }
+        .feature-image img { display: block; width: 100%; height: auto; }
+        .feature-image:hover { border-color: var(--pink); }
+        .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+        .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 23px; display: flex; flex-direction: column; gap: 9px; }
+        .card h3 { font-size: 20px; letter-spacing: -.025em; line-height: 1.3; }
+        .card .platform { margin: 0; }
+        .card p { flex: 1; }
+        .links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 6px; font-size: 14px; font-weight: 650; }
+        .about { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 48px; padding: 27px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+        .about h3 { font-size: 21px; margin-bottom: 10px; letter-spacing: -.025em; }
+        .about p + p { margin-top: 12px; }
+        .skills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+        .skills span { font-size: 13px; border: 1px solid #3b4557; color: var(--muted); border-radius: 6px; padding: 3px 9px; }
+        .roadmap { list-style: none; padding: 0; margin: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); overflow: hidden; }
+        .roadmap li { display: grid; grid-template-columns: 135px minmax(0, 1fr); gap: 22px; padding: 22px 24px; }
+        .roadmap li + li { border-top: 1px solid var(--line); }
+        .phase { font-size: 13px; font-weight: 700; color: var(--cyan); align-self: start; margin-top: 3px; }
+        .phase.later { color: var(--muted); }
+        .roadmap h3 { font-size: 18px; margin-bottom: 4px; }
+        .note { margin-top: 13px; font-size: 14px; }
+        footer { border-top: 1px solid var(--line); margin-top: 38px; padding-block: 30px; }
+        .footer-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; align-items: center; }
+        .footer-row p { font-size: 14px; }
+        .footer-row .links { margin: 0; }
+        .skip { position: absolute; left: 12px; top: -100px; background: var(--panel); padding: 8px 16px; z-index: 2; }
+        .skip:focus { top: 12px; }
+        @media (max-width: 850px) {
+            .hero { padding-block: 52px 44px; }
+            .feature { grid-template-columns: 1fr; gap: 22px; }
+            .about { gap: 24px; }
         }
-        .project:hover { border-color: #e364ac; }
-        img { width: 64px; }
-        h2 { color: #e364ac; }
+        @media (max-width: 600px) {
+            .wrap { padding-inline: 18px; }
+            .nav { gap: 9px; }
+            nav { gap: 15px; }
+            .hero p { font-size: 17px; }
+            .section { padding-block: 27px; }
+            .feature, .card, .about { padding: 19px; }
+            .grid, .about { grid-template-columns: 1fr; }
+            .roadmap li { grid-template-columns: 1fr; gap: 5px; padding: 17px 19px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { transition: none !important; }
+        }
     </style>
 </head>
 <body>
-    <h1>JoeSparkx Software</h1>
-    <p>Independent software development.</p>
-
-    <a class="project" href="./cfx-audio/">
-        <img src="./cfx-audio/assets/logo.svg" alt="">
-        <h2>CFX Audio</h2>
-        <p>Free, open-source audio enhancement for Linux.</p>
-        <span>Visit project website &rarr;</span>
-    </a>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+        <div class="wrap nav">
+            <a class="brand" href="./" aria-label="JoeSparkx Software homepage"><span class="brand-mark" aria-hidden="true">JSS</span> JoeSparkx Software</a>
+            <nav aria-label="Main navigation">
+                <a href="#projects">Projects</a>
+                <a href="#about">About me</a>
+                <a href="#roadmap">Roadmap</a>
+                <a href="https://github.com/JoeSparkx-Software">GitHub ↗</a>
+            </nav>
+        </div>
+    </header>
+    <main id="main">
+        <div class="hero">
+            <div class="wrap">
+                <h1>Practical software.<br><span class="accent">Built independently.</span></h1>
+                <p>I'm Adam, the developer behind JoeSparkx Software. I build native Linux and Windows applications, open-source tools and gaming utilities that make everyday things a little easier.</p>
+                <div class="actions">
+                    <a class="button primary" href="#projects">Explore my projects</a>
+                    <a class="button" href="https://github.com/JoeSparkx-Software">View GitHub repositories ↗</a>
+                </div>
+            </div>
+        </div>
+        <section class="wrap section" id="projects" aria-labelledby="projects-heading">
+            <h2 class="section-heading" id="projects-heading">Featured projects</h2>
+            <article class="feature">
+                <div>
+                    <div class="project-name">
+                        <img src="cfx-audio/assets/logo.svg" alt="" width="46" height="46">
+                        <h3>CFX Audio</h3>
+                    </div>
+                    <div class="platform">Linux · Public alpha</div>
+                    <p>Free, system-wide audio enhancement using FxSound's open-source DSP engine, a native Rust/libcosmic interface and PipeWire. Real-time spectrum visualisation, sound effects, presets and up to 31-band equalisation.</p>
+                    <div class="actions">
+                        <a class="button primary" href="cfx-audio/">Project website →</a>
+                        <a class="button" href="https://github.com/JoeSparkx-Software/CFX-Audio/releases">Downloads</a>
+                    </div>
+                    <div class="links">
+                        <a href="https://github.com/JoeSparkx-Software/CFX-Audio">Source code ↗</a>
+                        <a href="https://sourceforge.net/projects/cfx-audio/">SourceForge ↗</a>
+                    </div>
+                </div>
+                <a href="cfx-audio/" class="feature-image" aria-label="Visit the CFX Audio website">
+                    <img src="cfx-audio/assets/CFX.webp" width="960" height="540" alt="CFX Audio with a live spectrum visualiser, audio effects and a 31-band equaliser">
+                </a>
+            </article>
+            <div class="grid">
+                <article class="card">
+                    <div class="platform">Windows · C# / .NET</div>
+                    <h3>Windows XIV Authenticator</h3>
+                    <p>A native desktop authenticator for Final Fantasy XIV, with local TOTP code generation, secure secret storage and optional XIVLauncher integration.</p>
+                    <div class="links">
+                        <a href="https://github.com/JoeSparkx-Software/WindowsXIV-Authenticator">Repository ↗</a>
+                        <a href="https://github.com/JoeSparkx-Software/WindowsXIV-Authenticator/releases">Downloads ↗</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <div class="platform">Linux · In development</div>
+                    <h3>Linux XIV Authenticator</h3>
+                    <p>Bringing the authenticator experience to Linux, with a focus on secure local storage and integration with the Linux desktop. Currently a work in progress.</p>
+                    <div class="links">
+                        <a href="https://github.com/JoeSparkx-Software/LinuxXIV-Authenticator">Follow development ↗</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <section class="wrap section" id="about" aria-labelledby="about-heading">
+            <h2 id="about-heading" class="section-heading">About me</h2>
+            <div class="about">
+                <div>
+                    <h3>Hello, I'm Adam.</h3>
+                    <p>By day, I'm a registered mental health nurse working in the community. Before nursing, I worked in IT and server administration, and technology has remained a lifelong interest.</p>
+                    <p>JoeSparkx Software is my space to explore ideas, solve problems and share the tools I build. I enjoy working on native desktop applications, especially open-source software that gives users more control over their own systems.</p>
+                </div>
+                <div>
+                    <h3>Beyond the keyboard</h3>
+                    <p>You'll often find me gaming (particularly Final Fantasy XIV), enjoying science fiction such as Star Trek, Babylon 5 and Red Dwarf, exploring the world of Warhammer 40,000, or away from the computer practising kickboxing.</p>
+                    <div class="skills" aria-label="Development interests">
+                        <span>C# / .NET</span><span>Rust</span><span>C / C++</span><span>Linux</span><span>COSMIC</span><span>Open source</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="wrap section" id="roadmap" aria-labelledby="roadmap-heading">
+            <h2 class="section-heading" id="roadmap-heading">Development plans</h2>
+            <ol class="roadmap">
+                <li>
+                    <span class="phase">In progress</span>
+                    <div><h3>CFX Audio alpha testing</h3><p>Gather community feedback, refine the audio engine and interface, and test compatibility across Linux distributions and real hardware.</p></div>
+                </li>
+                <li>
+                    <span class="phase">Next up</span>
+                    <div><h3>COSMIC panel applet</h3><p>Bring convenient access to CFX Audio controls directly to the COSMIC desktop panel.</p></div>
+                </li>
+                <li>
+                    <span class="phase">Planned</span>
+                    <div><h3>Linux XIV Authenticator</h3><p>Continue developing the Linux edition, including secure vault storage and desktop integration.</p></div>
+                </li>
+                <li>
+                    <span class="phase later">Exploring</span>
+                    <div><h3>Broader Linux distribution</h3><p>Investigate Flatpak and additional packaging options as CFX Audio matures.</p></div>
+                </li>
+                <li>
+                    <span class="phase later">Future concept</span>
+                    <div><h3>NVIDIA graphics control centre</h3><p>Explore a native Linux interface for GPU monitoring, graphics settings and supported tuning controls, with COSMIC and Wayland in mind.</p></div>
+                </li>
+            </ol>
+            <p class="note">These are personal projects developed in my spare time. Plans may change as feedback, feasibility and available time allow.</p>
+        </section>
+    </main>
+    <footer>
+        <div class="wrap footer-row">
+            <p>JoeSparkx Software · Independent community projects</p>
+            <div class="links">
+                <a href="https://github.com/JoeSparkx-Software">GitHub ↗</a>
+                <a href="https://ko-fi.com/joesparkx">Support on Ko-fi ↗</a>
+                <a href="https://discord.gg/WCevxNTjCa">Discord ↗</a>
+            </div>
+        </div>
+    </footer>
 </body>
 </html>
