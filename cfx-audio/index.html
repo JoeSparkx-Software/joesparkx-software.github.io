@@ -221,6 +221,23 @@
         @media (prefers-reduced-motion: reduce) {
             .button { transition: none; }
         }
+
+        .theme-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .theme-gallery a:hover img {
+            outline: 1px solid var(--pink);
+        }
+
+        @media (max-width: 740px) {
+            .theme-gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+
     </style>
 </head>
 <body>
@@ -264,8 +281,8 @@
                 </p>
 
                 <img class="screenshot"
-                     src="assets/CFX.webp"
-                     width="960" height="540"
+                     src="assets/cfxtheme.png"
+                     width="960" height="570"
                      alt="CFX Audio showing its live spectrum, audio effects and 31-band equalizer."
                      style="height:auto">
             </div>
@@ -308,6 +325,68 @@
             </article>
         </section>
 
+
+        <section class="applet-section"
+                 id="colour-themes"
+                 aria-labelledby="themes-title">
+            <div class="container">
+                <div class="applet-heading">
+                    <h2 id="themes-title">Your sound. Your style.</h2>
+                    <p>
+                        Choose from ten colour themes, including
+                        desktop-inspired palettes and the original
+                        neon-metallic CFX Audio styling.
+                        Change your theme directly in Appearance settings.
+                    </p>
+                </div>
+                <div class="theme-gallery">
+
+                    <figure class="applet-shot">
+                        <a href="assets/cosmictheme.png"
+                           aria-label="View full-size COSMIC theme">
+                            <img src="assets/cosmictheme.png"
+                                 loading="lazy"
+                                 decoding="async"
+                                 alt="CFX Audio Control Centre using the COSMIC theme">
+                        </a>
+                        <figcaption>
+                            <strong>COSMIC</strong>
+                            Inspired by the COSMIC desktop.
+                        </figcaption>
+                    </figure>
+
+                    <figure class="applet-shot">
+                        <a href="assets/ubuntutheme.png"
+                           aria-label="View full-size Ubuntu theme">
+                            <img src="assets/ubuntutheme.png"
+                                 loading="lazy"
+                                 decoding="async"
+                                 alt="CFX Audio Control Centre using the Ubuntu theme">
+                        </a>
+                        <figcaption>
+                            <strong>Ubuntu</strong>
+                            Warm orange accents inspired by Ubuntu.
+                        </figcaption>
+                    </figure>
+
+                    <figure class="applet-shot">
+                        <a href="assets/monotheme.png"
+                           aria-label="View full-size Monochrome theme">
+                            <img src="assets/monotheme.png"
+                                 loading="lazy"
+                                 decoding="async"
+                                 alt="CFX Audio Control Centre using the Monochrome theme">
+                        </a>
+                        <figcaption>
+                            <strong>Monochrome</strong>
+                            Clean, understated monochromatic styling.
+                        </figcaption>
+                    </figure>
+
+                </div>
+            </div>
+        </section>
+
         <section class="applet-section" id="cosmic-applet" aria-labelledby="applet-title">
             <div class="container">
                 <div class="applet-heading">
@@ -316,14 +395,14 @@
                 </div>
                 <div class="applet-gallery">
                     <figure class="applet-shot">
-                        <a href="assets/applet1.png" aria-label="View full-size CFX Audio panel applet main interface screenshot">
-                            <img src="assets/applet1.png" loading="lazy" decoding="async" alt="Screenshot of the CFX Audio COSMIC panel applet main interface.">
+                        <a href="assets/applet2.png" aria-label="View full-size CFX Audio panel applet main interface screenshot">
+                            <img src="assets/applet2.png" loading="lazy" decoding="async" alt="Screenshot of the CFX Audio COSMIC panel applet main interface.">
                         </a>
                         <figcaption><strong>Main applet interface</strong>The panel applet's primary view, as shown on the COSMIC desktop.</figcaption>
                     </figure>
                     <figure class="applet-shot">
-                        <a href="assets/appletabout.png" aria-label="View full-size CFX Audio panel applet About screenshot">
-                            <img src="assets/appletabout.png" loading="lazy" decoding="async" alt="Screenshot of the About page within the CFX Audio COSMIC panel applet.">
+                        <a href="assets/about2.png" aria-label="View full-size CFX Audio panel applet About screenshot">
+                            <img src="assets/about2.png" loading="lazy" decoding="async" alt="Screenshot of the About page within the CFX Audio COSMIC panel applet.">
                         </a>
                         <figcaption><strong>About the applet</strong>Project information from the applet's About page.</figcaption>
                     </figure>
