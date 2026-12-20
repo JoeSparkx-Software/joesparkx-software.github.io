@@ -172,6 +172,26 @@
             font-size: 15px;
         }
 
+        .applet-section {
+            border-top: 1px solid var(--border);
+            padding: 58px 0 68px;
+        }
+
+        .applet-heading {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 30px;
+        }
+
+        .applet-heading h2 { font-size: clamp(26px, 4vw, 36px); margin: 0 0 12px; }
+        .applet-heading p { color: var(--muted); margin: 0; }
+        .applet-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+        .applet-shot { margin: 0; padding: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
+        .applet-shot a { display: block; border-radius: 10px; overflow: hidden; }
+        .applet-shot img { display: block; width: 100%; height: auto; border-radius: 10px; }
+        .applet-shot figcaption { color: var(--muted); font-size: 14px; margin-top: 14px; }
+        .applet-shot strong { display: block; color: var(--text); font-size: 16px; margin-bottom: 4px; }
+
         .community {
             border-top: 1px solid var(--border);
             text-align: center;
@@ -193,7 +213,7 @@
         }
 
         @media (max-width: 740px) {
-            .features { grid-template-columns: 1fr; }
+            .features, .applet-gallery { grid-template-columns: 1fr; }
             .hero { padding-top: 40px; }
             .intro { font-size: 17px; }
         }
@@ -287,6 +307,29 @@
                 <p>Completely free, with no paid features.
                    Licensed under AGPL-3.0-or-later.</p>
             </article>
+        </section>
+
+        <section class="applet-section" id="cosmic-applet" aria-labelledby="applet-title">
+            <div class="container">
+                <div class="applet-heading">
+                    <h2 id="applet-title">CFX Audio on the COSMIC panel</h2>
+                    <p>Meet the companion panel applet. Take a closer look at its main interface and About page in the screenshots below.</p>
+                </div>
+                <div class="applet-gallery">
+                    <figure class="applet-shot">
+                        <a href="assets/applet1.png" aria-label="View full-size CFX Audio panel applet main interface screenshot">
+                            <img src="assets/applet1.png" loading="lazy" decoding="async" alt="Screenshot of the CFX Audio COSMIC panel applet main interface.">
+                        </a>
+                        <figcaption><strong>Main applet interface</strong>The panel applet's primary view, as shown on the COSMIC desktop.</figcaption>
+                    </figure>
+                    <figure class="applet-shot">
+                        <a href="assets/appletabout.png" aria-label="View full-size CFX Audio panel applet About screenshot">
+                            <img src="assets/appletabout.png" loading="lazy" decoding="async" alt="Screenshot of the About page within the CFX Audio COSMIC panel applet.">
+                        </a>
+                        <figcaption><strong>About the applet</strong>Project information from the applet's About page.</figcaption>
+                    </figure>
+                </div>
+            </div>
         </section>
 
         <section class="container community">
