@@ -55,6 +55,13 @@
         .feature-image { display: block; border-radius: 8px; border: 1px solid #41495a; overflow: hidden; background: #10141e; box-shadow: 0 14px 26px #06080f50; }
         .feature-image img { display: block; width: 100%; height: auto; }
         .feature-image:hover { border-color: var(--pink); }
+        .applet-preview { margin-top: 18px; border: 1px solid var(--line); border-radius: 14px; padding: 23px; background: var(--panel); }
+        .applet-preview h3 { font-size: 22px; margin: 0 0 6px; }
+        .applet-preview p { margin: 0 0 18px; }
+        .applet-preview-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+        .applet-preview-grid a { display: block; color: var(--text); font-size: 14px; font-weight: 600; }
+        .applet-preview-grid img { display: block; width: 100%; height: auto; margin-bottom: 8px; border: 1px solid #41495a; border-radius: 9px; }
+        .applet-preview-grid a:hover img { border-color: var(--pink); }
         .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
         .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 23px; display: flex; flex-direction: column; gap: 9px; }
         .card h3 { font-size: 20px; letter-spacing: -.025em; line-height: 1.3; }
@@ -91,7 +98,7 @@
             .hero p { font-size: 17px; }
             .section { padding-block: 27px; }
             .feature, .card, .about { padding: 19px; }
-            .grid, .about { grid-template-columns: 1fr; }
+            .grid, .about, .applet-preview-grid { grid-template-columns: 1fr; }
             .roadmap li { grid-template-columns: 1fr; gap: 5px; padding: 17px 19px; }
         }
         @media (prefers-reduced-motion: reduce) {
@@ -147,6 +154,14 @@
                     <img src="cfx-audio/assets/CFX.webp" width="960" height="540" alt="CFX Audio with a live spectrum visualiser, audio effects and a 31-band equaliser">
                 </a>
             </article>
+            <section class="applet-preview" aria-labelledby="applet-preview-title">
+                <h3 id="applet-preview-title">CFX Audio · COSMIC panel applet</h3>
+                <p>A look at the companion panel applet and its About page. <a href="cfx-audio/#cosmic-applet">See more on the CFX Audio site →</a></p>
+                <div class="applet-preview-grid">
+                    <a href="cfx-audio/#cosmic-applet"><img src="cfx-audio/assets/applet1.png" loading="lazy" decoding="async" alt="CFX Audio COSMIC panel applet main interface">Main interface</a>
+                    <a href="cfx-audio/#cosmic-applet"><img src="cfx-audio/assets/appletabout.png" loading="lazy" decoding="async" alt="CFX Audio COSMIC panel applet About page">About page</a>
+                </div>
+            </section>
             <div class="grid">
                 <article class="card">
                     <div class="platform">Windows · C# / .NET</div>
@@ -192,8 +207,8 @@
                     <div><h3>CFX Audio alpha testing</h3><p>Gather community feedback, refine the audio engine and interface, and test compatibility across Linux distributions and real hardware.</p></div>
                 </li>
                 <li>
-                    <span class="phase">Next up</span>
-                    <div><h3>COSMIC panel applet</h3><p>Bring convenient access to CFX Audio controls directly to the COSMIC desktop panel.</p></div>
+                    <span class="phase">In development</span>
+                    <div><h3>COSMIC panel applet</h3><p>Develop the companion COSMIC panel applet. <a href="cfx-audio/#cosmic-applet">View applet screenshots →</a></p></div>
                 </li>
                 <li>
                     <span class="phase">Planned</span>
