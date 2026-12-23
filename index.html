@@ -66,6 +66,7 @@
         .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 23px; display: flex; flex-direction: column; gap: 9px; }
         .card h3 { font-size: 20px; letter-spacing: -.025em; line-height: 1.3; }
         .card .platform { margin: 0; }
+        .project-banner { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); }
         .card p { flex: 1; }
         .links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 6px; font-size: 14px; font-weight: 650; }
         .about { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 48px; padding: 27px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
@@ -179,11 +180,15 @@
                     </div>
                 </article>
                 <article class="card">
-                    <div class="platform">Linux · In development</div>
+                    <div class="platform">Linux · Rust / Iced · v0.1.0</div>
                     <h3>Linux XIV Authenticator</h3>
-                    <p>Bringing the authenticator experience to Linux, with a focus on secure local storage and integration with the Linux desktop. Currently a work in progress.</p>
+                    <a href="linux-xiv-authenticator/" aria-label="Visit the Linux XIV Authenticator website"><img class="project-banner" src="linux-xiv-authenticator/assets/lxivauthenticator.png" width="2172" height="724" loading="lazy" alt="Linux XIV Authenticator banner with a shield and penguin"></a>
+                    <p>A free, open-source desktop authenticator for Final Fantasy XIV. Generate OTPs locally, protect your vault with a passphrase or TPM 2.0, and send codes directly to XIVLauncher.</p>
                     <div class="links">
-                        <a href="https://github.com/JoeSparkx-Software/LinuxXIV-Authenticator">Follow development ↗</a>
+                        <a href="linux-xiv-authenticator/">Project website →</a>
+                        <a href="https://joesparkx-software.github.io/LinuxXIV-Authenticator-APT/">Install with APT</a>
+                        <a href="https://github.com/JoeSparkx-Software/LinuxXIV-Authenticator/releases">Downloads ↗</a>
+                        <a href="https://github.com/JoeSparkx-Software/LinuxXIV-Authenticator">Source code ↗</a>
                     </div>
                 </article>
             </div>
