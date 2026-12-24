@@ -69,7 +69,11 @@
         .project-banner { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); }
         .card p { flex: 1; }
         .links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 6px; font-size: 14px; font-weight: 650; }
-        .about { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 48px; padding: 27px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+        .about { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.25fr); align-items: center; gap: 32px; padding: 27px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+        .about-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: center; }
+        .about-gallery figure { margin: 0; min-width: 0; }
+        .about-gallery img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center; border-radius: 10px; border: 1px solid var(--line); }
+        .about-copy { display: grid; gap: 24px; }
         .about h3 { font-size: 21px; margin-bottom: 10px; letter-spacing: -.025em; }
         .about p + p { margin-top: 12px; }
         .skills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
@@ -90,7 +94,8 @@
         @media (max-width: 850px) {
             .hero { padding-block: 52px 44px; }
             .feature { grid-template-columns: 1fr; gap: 22px; }
-            .about { gap: 24px; }
+            .about { grid-template-columns: 1fr; gap: 24px; }
+            .about-gallery { width: min(100%, 440px); margin-inline: auto; }
         }
         @media (max-width: 600px) {
             .wrap { padding-inline: 18px; }
@@ -198,16 +203,22 @@
         <section class="wrap section" id="about" aria-labelledby="about-heading">
             <h2 id="about-heading" class="section-heading">About me</h2>
             <div class="about">
-                <div>
-                    <h3>Hello, I'm Adam.</h3>
-                    <p>By day, I'm a registered mental health nurse working in the community. Before nursing, I worked in IT and server administration, and technology has remained a lifelong interest.</p>
-                    <p>JoeSparkx Software is my space to explore ideas, solve problems and share the tools I build. I enjoy working on native desktop applications, especially open-source software that gives users more control over their own systems.</p>
+                <div class="about-gallery">
+                    <figure><img src="assets/about/adam-portrait.webp" width="900" height="1125" alt="Portrait of Adam, the developer behind JoeSparkx Software" loading="lazy" decoding="async"></figure>
+                    <figure><img src="assets/about/adam-development-desk.webp" width="900" height="1125" alt="Adam at his development computer with Visual Studio Code open and purple and cyan lighting" loading="lazy" decoding="async"></figure>
                 </div>
-                <div>
-                    <h3>Beyond the keyboard</h3>
-                    <p>You'll often find me gaming (particularly Final Fantasy XIV), enjoying science fiction such as Star Trek, Babylon 5 and Red Dwarf, exploring the world of Warhammer 40,000, or away from the computer practising kickboxing.</p>
-                    <div class="skills" aria-label="Development interests">
-                        <span>C# / .NET</span><span>Rust</span><span>C / C++</span><span>Linux</span><span>COSMIC</span><span>Open source</span>
+                <div class="about-copy">
+                    <div>
+                        <h3>Hello, I'm Adam.</h3>
+                        <p>By day, I'm a registered mental health nurse working in the community. Before nursing, I worked in IT and server administration, and technology has remained a lifelong interest.</p>
+                        <p>JoeSparkx Software is my space to explore ideas, solve problems and share the tools I build. I enjoy working on native desktop applications, especially open-source software that gives users more control over their own systems.</p>
+                    </div>
+                    <div>
+                        <h3>Beyond the keyboard</h3>
+                        <p>You'll often find me gaming (particularly Final Fantasy XIV), enjoying science fiction such as Star Trek, Babylon 5 and Red Dwarf, exploring the world of Warhammer 40,000, or away from the computer practising kickboxing.</p>
+                        <div class="skills" aria-label="Development interests">
+                            <span>C# / .NET</span><span>Rust</span><span>C / C++</span><span>Linux</span><span>COSMIC</span><span>Open source</span>
+                        </div>
                     </div>
                 </div>
             </div>
